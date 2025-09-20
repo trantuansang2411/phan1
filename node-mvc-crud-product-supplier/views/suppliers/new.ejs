@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-plus"></i>
+                            Thêm nhà cung cấp mới
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <% if (errors) { %>
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <%= errors.message %>
+                            </div>
+                            <% } %>
+
+                                <form action="/suppliers" method="POST">
+                                    <div class="mb-3">
+                                        <label for="eid" class="form-label">
+                                            <i class="fas fa-hashtag text-primary"></i>
+                                            Mã nhà cung cấp *
+                                        </label>
+                                        <input type="text" class="form-control" id="eid" name="eid"
+                                            value="<%= supplier ? supplier.eid : '' %>"
+                                            placeholder="Nhập mã nhà cung cấp (VD: NCC001)" required>
+                                        <div class="form-text">Mã nhà cung cấp phải là duy nhất</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">
+                                            <i class="fas fa-building text-success"></i>
+                                            Tên nhà cung cấp *
+                                        </label>
+                                        <input type="text" class="form-control" id="name" name="name"
+                                            value="<%= supplier ? supplier.name : '' %>"
+                                            placeholder="Nhập tên nhà cung cấp" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">
+                                            <i class="fas fa-map-marker-alt text-warning"></i>
+                                            Địa chỉ *
+                                        </label>
+                                        <textarea class="form-control" id="address" name="address" rows="3"
+                                            placeholder="Nhập địa chỉ đầy đủ"
+                                            required><%= supplier ? supplier.address : '' %></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">
+                                            <i class="fas fa-phone text-info"></i>
+                                            Số điện thoại *
+                                        </label>
+                                        <input type="tel" class="form-control" id="phone" name="phone"
+                                            value="<%= supplier ? supplier.phone : '' %>"
+                                            placeholder="Nhập số điện thoại (VD: 0123456789)" required>
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <a href="/suppliers" class="btn btn-secondary">
+                                            <i class="fas fa-arrow-left"></i>
+                                            Quay lại
+                                        </a>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-save"></i>
+                                            Lưu nhà cung cấp
+                                        </button>
+                                    </div>
+                                </form>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i>
+                        Các trường có dấu * là bắt buộc
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

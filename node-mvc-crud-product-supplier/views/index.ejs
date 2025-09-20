@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+
+    <div class="container mt-4">
+        <div class="jumbotron bg-light p-5 rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold text-center">
+                    <i class="fas fa-boxes text-primary"></i>
+                    Hệ thống quản lý Sản phẩm & Nhà cung cấp
+                </h1>
+                <p class="col-md-8 fs-4 text-center mx-auto">
+                    Quản lý thông tin sản phẩm và nhà cung cấp một cách hiệu quả với giao diện thân thiện
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="card h-100 shadow">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-truck"></i>
+                            Quản lý Nhà cung cấp
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Quản lý thông tin các nhà cung cấp bao gồm: mã nhà cung cấp, tên, địa chỉ và số điện thoại.
+                        </p>
+                        <div class="d-grid gap-2">
+                            <a href="/suppliers" class="btn btn-info">
+                                <i class="fas fa-list"></i>
+                                Xem danh sách
+                            </a>
+                            <a href="/suppliers/new" class="btn btn-outline-info">
+                                <i class="fas fa-plus"></i>
+                                Thêm nhà cung cấp mới
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-cube"></i>
+                            Quản lý Sản phẩm
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            Quản lý thông tin sản phẩm bao gồm: mã sản phẩm, tên, giá, số lượng và nhà cung cấp.
+                        </p>
+                        <div class="d-grid gap-2">
+                            <a href="/products" class="btn btn-success">
+                                <i class="fas fa-list"></i>
+                                Xem danh sách
+                            </a>
+                            <a href="/products/new" class="btn btn-outline-success">
+                                <i class="fas fa-plus"></i>
+                                Thêm sản phẩm mới
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle"></i>
+                            Thông tin hệ thống
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-database fa-2x text-primary mb-2"></i>
+                                    <h6>Cơ sở dữ liệu</h6>
+                                    <p class="text-muted">MongoDB + Mongoose</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-server fa-2x text-success mb-2"></i>
+                                    <h6>Backend</h6>
+                                    <p class="text-muted">Node.js + Express</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-code fa-2x text-info mb-2"></i>
+                                    <h6>Kiến trúc</h6>
+                                    <p class="text-muted">MVC Pattern</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

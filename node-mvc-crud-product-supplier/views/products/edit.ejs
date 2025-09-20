@@ -1,0 +1,151 @@
+<%- include('../partials/header') %>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">
+                            <i class="fas fa-edit"></i>
+                            Chỉnh sửa sản phẩm
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <% if (errors) { %>
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <%= errors.message %>
+                            </div>
+                            <% } %>
+
+                                <form action="/products/<%= product._id %>?_method=PUT" method="POST">
+                                    <div class="mb-3">
+                                        <label for="eid" class="form-label">
+                                            <i class="fas fa-hashtag text-primary"></i>
+                                            Mã sản phẩm *
+                                        </label>
+                                        <input type="text" class="form-control" id="eid" name="eid"
+                                            value="<%= product.eid %>" placeholder="Nhập mã sản phẩm (VD: SP001)"
+                                            required>
+                                        <div class="form-text">Mã sản phẩm phải là duy nhất</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">
+                                            <i class="fas fa-cube text-success"></i>
+                                            Tên sản phẩm *
+                                        </label>
+                                        <input type="text" class="form-control" id="name" name="name"
+                                            value="<%= product.name %>" placeholder="Nhập tên sản phẩm" required>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="price" class="form-label">
+                                                    <i class="fas fa-dollar-sign text-warning"></i>
+                                                    Giá (VNĐ) *
+                                                </label>
+                                                <input type="number" class="form-control" id="price" name="price"
+                                                    min="0" step="1000" value="<%= product.price %>"
+                                                    placeholder="Nhập giá sản phẩm" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="quantity" class="form-label">
+                                                    <i class="fas fa-boxes text-info"></i>
+                                                    Số lượng *
+                                                </label>
+                                                <input type="number" class="form-control" id="quantity" name="quantity"
+                                                    min="0" value="<%= product.quantity %>" placeholder="Nhập số lượng"
+                                                    required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="sid" class="form-label">
+                                            <i class="fas fa-truck text-primary"></i>
+                                            Nhà cung cấp *
+                                        </label>
+                                        <select class="form-select" id="sid" name="sid" required>
+                                            <option value="">-- Chọn nhà cung cấp --</option>
+                                            <% if (suppliers && suppliers.length> 0) { %>
+                                                <% suppliers.forEach(supplier=> { %>
+                                                    <option value="<%= supplier._id %>" <%=product.sid &&
+                                                        product.sid._id &&
+                                                        product.sid._id.toString()===supplier._id.toString()
+                                                        ? 'selected' : product.sid &&
+                                                        product.sid.toString()===supplier._id.toString() ? 'selected'
+                                                        : '' %>>
+                                                        <%= supplier.eid %> - <%= supplier.name %>
+                                                    </option>
+                                                    <% }); %>
+                                                        <% } %>
+                                        </select>
+                                        <div class="form-text">
+                                            <% if (!suppliers || suppliers.length===0) { %>
+                                                <span class="text-warning">
+                                                    <i class="fas fa-exclamation-triangle"></i>
+                                                    Chưa có nhà cung cấp.
+                                                    <a href="/suppliers/new" class="text-decoration-none">Thêm nhà cung
+                                                        cấp mới</a>
+                                                </span>
+                                                <% } else { %>
+                                                    Chọn nhà cung cấp cho sản phẩm này
+                                                    <% } %>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <small class="text-muted">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                Tạo: <%= new Date(product.createdAt).toLocaleString('vi-VN') %>
+                                            </small>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock"></i>
+                                                Cập nhật: <%= new Date(product.updatedAt).toLocaleString('vi-VN') %>
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                                        <a href="/products" class="btn btn-secondary">
+                                            <i class="fas fa-arrow-left"></i>
+                                            Quay lại
+                                        </a>
+                                        <a href="/products/<%= product._id %>" class="btn btn-info">
+                                            <i class="fas fa-eye"></i>
+                                            Xem chi tiết
+                                        </a>
+                                        <% if (suppliers && suppliers.length> 0) { %>
+                                            <button type="submit" class="btn btn-warning">
+                                                <i class="fas fa-save"></i>
+                                                Cập nhật
+                                            </button>
+                                            <% } else { %>
+                                                <button type="button" class="btn btn-warning" disabled>
+                                                    <i class="fas fa-ban"></i>
+                                                    Cần có nhà cung cấp
+                                                </button>
+                                                <% } %>
+                                    </div>
+                                </form>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i>
+                        Các trường có dấu * là bắt buộc
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
